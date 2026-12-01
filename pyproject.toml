@@ -38,7 +38,11 @@ dev = [
 line-length = 100
 
 [tool.mypy]
-strcit = true
+strict = true
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+markers = [
+    "docker: tests that require a running Docker daemon",
+    "e2e: end-to-end tests that call real LLM APIs",
+]

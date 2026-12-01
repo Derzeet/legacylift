@@ -1,5 +1,7 @@
 from pathlib import Path
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_prefix="LEGACYLIFT_", extra="ignore")
@@ -10,5 +12,6 @@ class Settings(BaseSettings):
     workdir: Path = Path(".legacylift")
     sandbox_image: str = "legacylift/sandbox:latest"
     build_timeout_sec: int = 600
+
 
 settings = Settings()
